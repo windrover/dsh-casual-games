@@ -4047,8 +4047,8 @@ window.__ModuleLoader__.load({
     }
 
     const SOKOBAN_BOARD_BG = '#0b1119';
-    const SOKOBAN_FLOOR = 'linear-gradient(180deg, #2a3750 0%, #1c2537 100%)';
-    const SOKOBAN_WALL = 'linear-gradient(180deg, #c6d1e1 0%, #9aa8be 55%, #7c8aa1 100%)';
+    const SOKOBAN_FLOOR = 'linear-gradient(180deg, #4a5f80 0%, #35435c 100%)';
+    const SOKOBAN_WALL = 'linear-gradient(180deg, #d96f52 0%, #c0523a 55%, #a33d2a 100%)';
 
     const sokobanBoardStyle = {
       position: 'relative',
@@ -4171,12 +4171,22 @@ window.__ModuleLoader__.load({
               width: '100%',
               height: '100%',
               borderRadius: cellRadius,
+              boxSizing: 'border-box',
               background: isWall ? SOKOBAN_WALL : SOKOBAN_FLOOR,
+              border: isWall ? '1px solid rgba(92,30,22,0.75)' : '1px solid rgba(7,11,17,0.75)',
               boxShadow: isWall
-                ? 'inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -2px 3px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.65)'
-                : 'inset 0 2px 5px rgba(0,0,0,0.55), inset 0 -1px 0 rgba(255,255,255,0.05)',
+                ? 'inset 0 1px 0 rgba(255,235,210,0.35), inset 0 -2px 3px rgba(60,16,10,0.45), 0 1px 2px rgba(0,0,0,0.6)'
+                : 'inset 0 0 0 1px rgba(5,8,13,0.55), inset 0 2px 5px rgba(0,0,0,0.42)',
             },
           }, [
+            isWall
+              ? h('div', { key: 'brick', style: { position: 'absolute', inset: 0, pointerEvents: 'none' } }, [
+                  h('div', { key: 'mortar-h', style: { position: 'absolute', left: 0, right: 0, top: '50%', height: 1, background: 'rgba(77,24,17,0.6)' } }),
+                  h('div', { key: 'mortar-v1', style: { position: 'absolute', top: 0, height: '50%', left: '50%', width: 1, background: 'rgba(77,24,17,0.55)' } }),
+                  h('div', { key: 'mortar-v2', style: { position: 'absolute', top: '50%', height: '50%', left: '25%', width: 1, background: 'rgba(77,24,17,0.55)' } }),
+                  h('div', { key: 'mortar-v3', style: { position: 'absolute', top: '50%', height: '50%', left: '75%', width: 1, background: 'rgba(77,24,17,0.55)' } }),
+                ])
+              : null,
             isTarget
               ? h('div', {
                   key: 'target',
