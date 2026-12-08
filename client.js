@@ -4173,10 +4173,10 @@ window.__ModuleLoader__.load({
               borderRadius: cellRadius,
               boxSizing: 'border-box',
               background: isWall ? SOKOBAN_WALL : SOKOBAN_FLOOR,
-              border: isWall ? '1px solid rgba(92,30,22,0.75)' : '1px solid rgba(7,11,17,0.75)',
+              border: isWall ? '1px solid rgba(92,30,22,0.55)' : '1px solid rgba(7,11,17,0.5)',
               boxShadow: isWall
                 ? 'inset 0 1px 0 rgba(255,235,210,0.35), inset 0 -2px 3px rgba(60,16,10,0.45), 0 1px 2px rgba(0,0,0,0.6)'
-                : 'inset 0 0 0 1px rgba(5,8,13,0.55), inset 0 2px 5px rgba(0,0,0,0.42)',
+                : 'inset 0 2px 5px rgba(0,0,0,0.42)',
             },
           }, [
             isWall
