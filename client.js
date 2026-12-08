@@ -4046,9 +4046,9 @@ window.__ModuleLoader__.load({
       return { ...sokobanBoard(level), best: state.best ? state.best.slice() : SOKOBAN_LEVELS.map(() => null) };
     }
 
-    const SOKOBAN_BOARD_BG = '#121821';
-    const SOKOBAN_FLOOR = 'linear-gradient(180deg, #2b3343 0%, #232a37 100%)';
-    const SOKOBAN_WALL = 'linear-gradient(180deg, #5c6779 0%, #485264 55%, #3a4353 100%)';
+    const SOKOBAN_BOARD_BG = '#0b1119';
+    const SOKOBAN_FLOOR = 'linear-gradient(180deg, #2a3750 0%, #1c2537 100%)';
+    const SOKOBAN_WALL = 'linear-gradient(180deg, #c6d1e1 0%, #9aa8be 55%, #7c8aa1 100%)';
 
     const sokobanBoardStyle = {
       position: 'relative',
@@ -4173,8 +4173,8 @@ window.__ModuleLoader__.load({
               borderRadius: cellRadius,
               background: isWall ? SOKOBAN_WALL : SOKOBAN_FLOOR,
               boxShadow: isWall
-                ? 'inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -2px 3px rgba(0,0,0,0.28), 0 1px 1px rgba(0,0,0,0.5)'
-                : 'inset 0 2px 4px rgba(0,0,0,0.42), inset 0 -1px 0 rgba(255,255,255,0.035)',
+                ? 'inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -2px 3px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.65)'
+                : 'inset 0 2px 5px rgba(0,0,0,0.55), inset 0 -1px 0 rgba(255,255,255,0.05)',
             },
           }, [
             isTarget
@@ -4184,12 +4184,12 @@ window.__ModuleLoader__.load({
                     position: 'absolute',
                     left: '50%',
                     top: '50%',
-                    width: Math.max(4, tile * 0.28),
-                    height: Math.max(4, tile * 0.28),
+                    width: Math.max(5, tile * 0.34),
+                    height: Math.max(5, tile * 0.34),
                     transform: 'translate(-50%, -50%)',
                     borderRadius: '50%',
-                    background: '#ffd166',
-                    opacity: 0.85,
+                    background: '#ffd43b',
+                    boxShadow: '0 0 0 1px rgba(0,0,0,0.4), 0 0 6px rgba(255,212,59,0.85)',
                   },
                 })
               : null,
@@ -4203,11 +4203,11 @@ window.__ModuleLoader__.load({
                     right: Math.max(1.5, tile * 0.08),
                     bottom: Math.max(1.5, tile * 0.08),
                     borderRadius: Math.max(2, tile * 0.1),
-                    background: 'linear-gradient(180deg, #eadcb2 0%, #cdb780 100%)',
-                    border: '1px solid #8a7848',
+                    background: 'linear-gradient(180deg, #f7ecc4 0%, #d9c58d 100%)',
+                    border: '1px solid #5f4a1f',
                     boxShadow: boxOnTarget
-                      ? '0 0 0 1.5px #6fd486, 0 2px 3px rgba(0,0,0,0.45)'
-                      : '0 2px 3px rgba(0,0,0,0.45)',
+                      ? '0 0 0 2px #5ee27d, 0 2px 4px rgba(0,0,0,0.55)'
+                      : '0 0 0 1px rgba(255,255,255,0.25), 0 2px 4px rgba(0,0,0,0.55)',
                   },
                 }, [
                   h('div', {
@@ -4320,13 +4320,15 @@ window.__ModuleLoader__.load({
                   key: 'player',
                   style: {
                     position: 'absolute',
-                    left: '16%',
-                    top: '16%',
-                    width: '68%',
-                    height: '68%',
+                    left: '14%',
+                    top: '14%',
+                    width: '72%',
+                    height: '72%',
+                    boxSizing: 'border-box',
                     borderRadius: '50%',
-                    background: 'radial-gradient(circle at 36% 30%, #b6e2ff 0%, #74c2f7 35%, #4a9fe0 70%, #2c72b5 100%)',
-                    boxShadow: '0 2px 3px rgba(0,0,0,0.5), inset 0 -2px 3px rgba(0,0,0,0.18)',
+                    border: '1.5px solid #eaf6ff',
+                    background: 'radial-gradient(circle at 36% 28%, #d7f0ff 0%, #7cc8ff 38%, #3d97e6 72%, #1f63ad 100%)',
+                    boxShadow: '0 0 0 2px rgba(31,99,173,0.55), 0 2px 4px rgba(0,0,0,0.6)',
                   },
                 }, [
                   h('div', {
